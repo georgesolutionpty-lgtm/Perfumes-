@@ -633,8 +633,55 @@ function fichaVenta(id){
     if(v.pagos.length){h+=`<label>Pagos recibidos</label>`;v.pagos.forEach(p=>h+=`<div class="pago"><span>${fmt(p.fecha)} · ${money(p.monto)}</span><span><button class="sm sec" onclick="verTicket('${id}','${p.id}')">Ticket</button> <button class="sm sec" onclick="borrarPago('${id}','${p.id}')">✕</button></span></div>`)}
     if(e==='cobrando')h+=`<button class="full" style="margin-top:14px" onclick="formPago('${id}')">Registrar pago</button>`;
   }
-  h+=`<div class="btns"><button class="sec" onclick="cerrar()">Cerrar</button><button class="sec" style="color:var(--bad)" onclick="borrarVenta('${id}')">Borrar venta</button></div>`;
+  h+=`<button class="full sec" style="margin-top:14px" onclick="formEditarVenta('${id}')">✏️ Editar venta</button>
+  <div class="btns"><button class="sec" onclick="cerrar()">Cerrar</button><button class="sec" style="color:var(--bad)" onclick="borrarVenta('${id}')">Borrar venta</button></div>`;
   abrir(h);
+}
+function formEditarVenta(id){
+  window._eid=id;const v=S.ventas.find(x=>x.id===id);
+  const opts=S.clientes.slice().sort((a,b)=>a.nombre.localeCompare(b.nombre)).map(c=>`<option value="${c.id}" ${c.id===v.clienteId?'selected':''}>${esc(c.nombre)}</option>`).join('');
+  const pct=(+v.costo)?Math.round(((+v.precio)-(+v.costo))/(+v.costo)*1000)/10:'';
+  abrir(`<h3>Editar venta</h3><div class="s">Corrige lo que te hayas equivocado. Los pagos ya registrados se mantienen.</div>
+  <label>Cliente</label><select id="eCl">${opts}</select>
+  <label>${P1()}</label><input id="eP" value="${esc(v.producto)}">
+  <label>Fecha del pedido</label><input id="eF" type="date" value="${v.fecha||hoy()}">
+  <div class="two"><div><label>Costo</label><input id="vCo" type="number" inputmode="decimal" value="${v.costo}" oninput="eDesdePrecio()"></div>
+  <div><label>% de ganancia</label><input id="vPc" type="number" inputmode="decimal" value="${pct}" oninput="eDesdePct()"></div></div>
+  <label>Precio de venta</label><input id="vPr" type="number" inputmode="decimal" value="${v.precio}" oninput="eDesdePrecio()">
+  <div class="two"><div><label>Abono inicial</label><input id="eA" type="number" inputmode="decimal" value="${+v.abono||0}" oninput="eCalc()"></div>
+  <div><label>Fecha del abono</label><input id="eFA" type="date" value="${v.fechaAbono||v.fecha||hoy()}"></div></div>
+  <div class="two"><div><label>Quincenas</label><select id="eQ" onchange="eCalc()">${[1,2,3,4,5,6].map(n=>`<option ${n===+v.cuotas?'selected':''}>${n}</option>`).join('')}</select></div>
+  ${v.etapa!=='pedido'?`<div><label>Fecha de entrega</label><input id="eE" type="date" value="${v.entrega||hoy()}"></div>`:'<div></div>'}</div>
+  <div class="two"><div><label>Revendedor</label><input id="eR" list="revList3" value="${esc(v.revendedor||'')}"><datalist id="revList3">${revendedores().map(r=>`<option value="${esc(r)}">`).join('')}</datalist></div>
+  <div><label>Comisión (%)</label><input id="eCm" type="number" inputmode="decimal" value="${+v.comision>0?pctCom(v):0}" ${v.comisionPagada?'disabled':''} oninput="eCalc()"></div></div>
+  ${v.comisionPagada?`<div class="s" style="margin-top:4px">La comisión ya se pagó (${money(v.comision)}), por eso no se puede cambiar.</div>`:''}
+  <div class="calc" id="eCalcBox"></div>
+  <div class="btns"><button class="sec" onclick="fichaVenta('${id}')">Cancelar</button><button onclick="guardarEdicion('${id}')">Guardar cambios</button></div>`);
+  eCalc();
+}
+function eDesdePct(){const co=+$('vCo').value||0,p=$('vPc').value;if(co>0&&p!=='')$('vPr').value=Math.round(co*(1+(+p)/100)*100)/100;eCalc()}
+function eDesdePrecio(){const co=+$('vCo').value||0,pr=+$('vPr').value||0;$('vPc').value=co>0&&pr>0?Math.round((pr-co)/co*1000)/10:'';eCalc()}
+function eCalc(){
+  const id=window._eid,co=+$('vCo').value||0,pr=+$('vPr').value||0,ab=+$('eA').value||0,cmP=+$('eCm').value||0,n=+$('eQ').value;
+  const v=S.ventas.find(x=>x.id===window._eid),pg=v?pagado(v):0,cm=v&&v.comisionPagada?+v.comision:Math.round(pr*cmP)/100;
+  const sal=pr-ab-pg;
+  $('eCalcBox').innerHTML=`Ganancia: <b>${money(pr-co-cm)}</b>${co?' ('+Math.round((pr-co-cm)/co*100)+'% sobre costo)':''}<br>Pagos ya registrados: ${money(pg)}<br>Nuevo saldo: <b style="color:${sal<-0.009?'var(--bad)':'inherit'}">${money(sal)}</b>${sal<-0.009?' ⚠️ el precio quedó por debajo de lo ya pagado':''}<br>${n} cuota(s) de ${money(Math.max(0,(pr-ab)/n))}`;
+}
+function guardarEdicion(id){
+  const v=S.ventas.find(x=>x.id===id),antes={...v};
+  const precio=+$('vPr').value,costo=+$('vCo').value||0,abono=+$('eA').value||0,producto=$('eP').value.trim();
+  if(!producto||!precio)return toast('Falta '+p1()+' o precio');
+  if(abono+pagado(v)>precio+.009)return toast('El precio no puede ser menor a lo que ya te pagaron ('+money(abono+pagado(v))+')');
+  const revendedor=$('eR').value.trim(),cmP=+$('eCm').value||0;
+  if(!v.comisionPagada&&cmP>0&&!revendedor)return toast('Escribe el nombre del revendedor');
+  Object.assign(v,{clienteId:$('eCl').value,producto,fecha:$('eF').value||v.fecha,costo,precio,abono,fechaAbono:abono>0?($('eFA').value||v.fecha):'',cuotas:+$('eQ').value,revendedor});
+  if(v.etapa!=='pedido'&&$('eE'))v.entrega=$('eE').value||v.entrega;
+  if(!v.comisionPagada){v.comisionPct=cmP;v.comision=Math.round(precio*cmP)/100}
+  // Ajustes de caja para que el saldo siga cuadrando
+  const f=hoy(),aj=(m,c)=>{if(Math.abs(m)>.009)S.caja.push({id:uid(),fecha:f,tipo:m>0?'in':'out',monto:Math.abs(Math.round(m*100)/100),concepto:c+' · '+producto+' · '+cli(v.clienteId).nombre})};
+  aj(abono-(+antes.abono||0),'Ajuste abono');
+  if(v.etapa!=='pedido'&&!antes.invId)aj(-(costo-(+antes.costo||0)),'Ajuste costo');
+  save();render();fichaVenta(id);toast('Venta actualizada');
 }
 function formPago(id){
   const v=S.ventas.find(x=>x.id===id),sug=proxima(v);
