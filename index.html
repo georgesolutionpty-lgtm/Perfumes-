@@ -3,36 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#2a1d16">
+<meta name="theme-color" content="#1e293b">
 <title>Mi Negocio</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f5f2ee;--card:#ffffff;--ink:#1f1a17;--muted:#7d746c;--line:#ebe5de;
-  --brand:#2a1d16;--brand2:#4a3226;--gold:#c99a5b;--gold-soft:#f6ecdf;
-  --good:#2f7d4f;--good-soft:#e2f2e8;--bad:#b73e2c;--bad-soft:#f9e3df;--warn:#a46a00;--warn-soft:#fcf0d8;--urg:#6d36d6;--urg-soft:#efe6fd;
-  --shadow:0 1px 2px rgba(42,29,22,.05),0 4px 14px rgba(42,29,22,.06);
+  --bg:#f1f5f9;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;
+  --brand:#1e293b;--brand2:#1e293b;--gold:#2563eb;--gold-soft:#eff6ff;
+  --good:#059669;--good-soft:#ecfdf5;--bad:#dc2626;--bad-soft:#fef2f2;--warn:#d97706;--warn-soft:#fffbeb;--urg:#7c3aed;--urg-soft:#f5f3ff;
+  --shadow:none;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#13100e;--card:#1e1916;--ink:#f2ece6;--muted:#a59a90;--line:#2f2824;
-  --gold-soft:#3a2c1e;--good-soft:#1b3326;--bad-soft:#3d221e;--warn-soft:#3a2d16;--good:#6cc493;--bad:#ef8a78;--warn:#e8b45a;--urg:#b597ff;--urg-soft:#2c2142;
+  --bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--muted:#94a3b8;--line:#334155;--brand:#0b1220;--brand2:#0b1220;--gold:#3b82f6;
+  --gold-soft:#1e3a5f;--good-soft:#064e3b55;--bad-soft:#7f1d1d55;--warn-soft:#78350f55;--good:#34d399;--bad:#f87171;--warn:#fbbf24;--urg:#a78bfa;--urg-soft:#4c1d9555;
   --shadow:none;}}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;padding-bottom:90px}
-.hero{background:linear-gradient(140deg,var(--brand),var(--brand2));color:#fff;padding:18px 16px 70px}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;font-size:15px;padding-bottom:90px}
+.hero{background:var(--brand);color:#fff;padding:18px 16px 70px}
 .hero-top{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto}
-.hero h1{font-size:19px;font-weight:800;letter-spacing:-.2px}
-.hero h1 span{color:var(--gold)}
+.hero h1{font-size:19px;font-weight:700}
+.hero h1 span{color:#60a5fa}
 .hero small{display:block;font-size:12px;opacity:.7;margin-top:2px;text-transform:capitalize}
 .sync{font-size:11px;padding:5px 9px;border-radius:20px;background:rgba(255,255,255,.12)}
 main{padding:0 16px;max-width:760px;margin:-56px auto 0}
-.big{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px;border:1px solid var(--line)}
-.big .lbl{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.big{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px;border:1px solid var(--line)}
+.big .lbl{font-size:13px;color:var(--muted);font-weight:600}
 .big .val{font-size:30px;font-weight:800;margin:4px 0 2px;letter-spacing:-.5px}
 .big .sub{font-size:13px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
-.kpi span{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.kpi span{font-size:12px;color:var(--muted);font-weight:600}
 .kpi b{display:block;font-size:19px;margin-top:5px;font-weight:700}
 .kpi.click{cursor:pointer}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
@@ -46,11 +45,11 @@ main{padding:0 16px;max-width:760px;margin:-56px auto 0}
 .p-warn{background:var(--warn-soft);color:var(--warn)}.p-urg{background:var(--urg);color:#fff}
 .urg{background:var(--urg-soft)!important;border:2px solid var(--urg)!important}
 .urg-row{background:var(--urg-soft);border-radius:10px;padding-left:8px;padding-right:8px;border-top:none!important;margin:4px 0}
-button.urgb{background:var(--urg)!important;color:#fff!important}.p-gold{background:var(--gold-soft);color:var(--brand2)}
+button.urgb{background:var(--urg)!important;color:#fff!important}.p-gold{background:var(--gold-soft);color:var(--gold)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .p-gold{color:var(--gold)}}
-button{font-family:inherit;font-size:14px;font-weight:700;border:none;border-radius:12px;padding:11px 14px;cursor:pointer;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button:not(.sec):not(.wa){background:var(--gold);color:#1a120d}}
-button.sec{background:var(--gold-soft);color:var(--brand2)}
+button{font-family:inherit;font-size:14px;font-weight:700;border:none;border-radius:12px;padding:11px 14px;cursor:pointer;background:var(--gold);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button:not(.sec):not(.wa){background:var(--gold);color:#fff}}
+button.sec{background:var(--gold-soft);color:var(--gold)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.sec{color:var(--gold)}}
 button.wa{background:#1fa855;color:#fff}
 button.sm{padding:7px 10px;font-size:12px;border-radius:9px}
@@ -74,7 +73,7 @@ input,select,textarea{width:100%;font-family:inherit;font-size:15px;padding:11px
 .btns{display:flex;gap:8px;margin-top:16px}.btns button{flex:1}
 .seg{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px}
 .seg button{background:var(--card);color:var(--muted);border:1px solid var(--line);white-space:nowrap;font-weight:600}
-.seg button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.seg button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 .search{margin-bottom:12px}
 .det{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
 .det:first-of-type{border-top:none;margin-top:4px}
@@ -87,7 +86,15 @@ input,select,textarea{width:100%;font-family:inherit;font-size:15px;padding:11px
 .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13px;display:none;z-index:20;font-weight:600}
 #ticketImg{width:100%;max-width:340px;display:block;margin:12px auto;border-radius:12px;border:1px solid var(--line)}
 .printonly{display:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button{background:var(--card)!important;color:var(--muted)!important}:root:not([data-theme="light"]) .seg button.on{background:var(--gold)!important;color:#1a120d!important;border-color:var(--gold)}}
+.cart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px;margin-bottom:12px}
+.cart-r{padding:11px 0;cursor:pointer}
+.cart-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cart-n{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cart-v{font-weight:700;white-space:nowrap;font-size:15px}.cart-v small{color:var(--muted);font-weight:600;font-size:14px}
+.cart-b{height:9px;background:var(--line);border-radius:9px;margin-top:7px;overflow:hidden}
+.cart-b i{display:block;height:100%;border-radius:9px;min-width:9px}
+.sec-t{font-size:15px;font-weight:700;color:var(--muted);margin:16px 2px 8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button{background:var(--card)!important;color:var(--muted)!important}:root:not([data-theme="light"]) .seg button.on{background:var(--gold)!important;color:#fff!important;border-color:var(--gold)}}
 .mbar{display:flex;align-items:flex-end;gap:8px;height:150px;padding:20px 2px 0;border-bottom:1px solid var(--line);position:relative}
 .mbar .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:pointer;position:relative}
 .mbar .b i{display:block;width:70%;max-width:38px;background:var(--gold);border-radius:4px 4px 0 0;min-height:2px}
@@ -98,7 +105,7 @@ input,select,textarea{width:100%;font-family:inherit;font-size:15px;padding:11px
 .mlbl{display:flex;gap:8px;padding:6px 2px 0}.mlbl span{flex:1;text-align:center;font-size:11px;color:var(--muted);text-transform:capitalize}
 .hbar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}.hbar i{display:block;height:100%;background:var(--gold);border-radius:6px}
 .big2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
-.big2 div span{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}.big2 div b{display:block;font-size:22px;font-weight:800;margin-top:3px}
+.big2 div span{font-size:12px;color:var(--muted);font-weight:600}.big2 div b{display:block;font-size:22px;font-weight:800;margin-top:3px}
 @media print{
   nav,.noprint,.hero .sync,button{display:none!important}
   body{background:#fff;color:#000;padding:0}
@@ -287,7 +294,8 @@ function vInicio(){
   const invU=S.inventario.reduce((a,i)=>a+(+i.cant),0),invV=S.inventario.reduce((a,i)=>a+i.costo*i.cant,0);
   let h=`<div class="big"><div class="lbl">Te deben en total</div><div class="val">${money(porCobrar)}</div>
     <div class="sub">${ds.length} cliente(s)${venc>0?` · <span style="color:var(--bad);font-weight:600">${money(venc)} atrasado</span>`:''}</div></div>
-  <button class="cta" onclick="go('deudas')"><span>Ver clientes con deuda</span><span class="n">${ds.length}</span></button>
+  ${ds.length?`<div class="sec-t">Cartera por cliente</div>${cartera(ds.slice().sort((a,b)=>b.saldo-a.saldo),6)}`:''}
+  <button class="cta" onclick="deudaVista='cartera';go('deudas')"><span>Ver todos los clientes con deuda</span><span class="n">${ds.length}</span></button>
   <div class="grid">
     <div class="kpi click" onclick="go('mas','caja')"><span>Caja</span><b>${money(caja)}</b></div>
     <div class="kpi"><span>Cobros esta quincena</span><b>${money(quin)}</b></div>
@@ -297,7 +305,7 @@ function vInicio(){
   const hoyCob=[];ds.forEach(d=>d.ventas.forEach(v=>{const p=proxima(v);if(p&&p.fecha<=finQ())hoyCob.push({v,p,c:d.c})}));
   hoyCob.sort((a,b)=>a.p.fecha.localeCompare(b.p.fecha));
   const cu=comUrg();
-  if(cu.length){h+=`<div class="card urg"><h2><span>⚡ Paga ya la comisión</span><span class="pill p-urg">${money(cu.reduce((a,v)=>a+(+v.comision),0))}</span></h2><div class="s" style="margin-bottom:6px">Estos clientes ya terminaron de pagar.</div>`;
+  if(cu.length){h+=`<div class="card urg"><h2><span>Paga ya la comisión</span><span class="pill p-urg">${money(cu.reduce((a,v)=>a+(+v.comision),0))}</span></h2><div class="s" style="margin-bottom:6px">Estos clientes ya terminaron de pagar.</div>`;
     cu.forEach(v=>h+=`<div class="row"><div><div class="t">${esc(v.revendedor||'Sin nombre')}</div><div class="s">${esc(v.producto)} · ${esc(cli(v.clienteId).nombre)}</div></div><div class="right"><b>${money(v.comision)}</b><br><button class="sm urgb" onclick="pagarComision(['${v.id}'])">Pagar ya</button></div></div>`);
     h+=`</div>`}
   const cp=comPend().filter(v=>!esUrg(v));
@@ -314,6 +322,14 @@ function vInicio(){
   return h+`</div><button class="full" onclick="formVenta()">＋ Nueva venta o pedido</button>`;
 }
 
+const PAL=['#2563eb','#059669','#7c3aed','#d97706','#dc2626','#0891b2'];
+const usd=n=>'USD '+(Math.round((+n||0)*100)/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+function cartera(ds,lim){
+  const tot=ds.reduce((a,d)=>a+d.saldo,0)||1;
+  return `<div class="cart">${ds.slice(0,lim||ds.length).map((d,i)=>{const c=PAL[i%PAL.length],pc=d.saldo/tot*100;
+    return `<div class="cart-r" onclick="fichaCliente('${d.c.id}')"><div class="cart-t"><span class="cart-n">${esc(d.c.nombre)}</span><span class="cart-v" style="color:${c}">${usd(d.saldo)} <small>(${pc.toFixed(1)}%)</small></span></div><div class="cart-b"><i style="width:${pc}%;background:${c}"></i></div></div>`}).join('')}</div>`;
+}
+let deudaVista='cartera';
 function vDeudas(){
   const ds=deudores().filter(d=>d.c.nombre.toLowerCase().includes(busq.toLowerCase()));
   const all=deudores(),tot=all.reduce((a,d)=>a+d.saldo,0),venc=all.reduce((a,d)=>a+d.venc,0);
@@ -322,7 +338,9 @@ function vDeudas(){
     <div class="printonly s">${esc(neg())} · ${fmt(hoy())}</div>
     <div class="btns noprint"><button class="wa" onclick="waDeudas()">WhatsApp</button><button class="sec" onclick="pdfDeudas()">PDF deudas</button></div><button class="full sec" style="margin-top:8px" onclick="pdfAbonos()">PDF perfumes y abonos por cliente</button></div>
   <input class="search noprint" placeholder="Buscar cliente…" value="${esc(busq)}" oninput="busq=this.value;render();const i=document.querySelector('.search');i.focus();i.setSelectionRange(i.value.length,i.value.length)">`;
-  if(!ds.length)h+=`<div class="card"><div class="empty">${all.length?'Sin resultados.':'Nadie te debe ahora mismo. 🎉'}</div></div>`;
+  h+=`<div class="seg noprint"><button class="sm ${deudaVista==='cartera'?'on':''}" onclick="deudaVista='cartera';render()">Cartera</button><button class="sm ${deudaVista==='detalle'?'on':''}" onclick="deudaVista='detalle';render()">Detalle</button></div>`;
+  if(!ds.length)h+=`<div class="card"><div class="empty">${all.length?'Sin resultados.':'Nadie te debe ahora mismo.'}</div></div>`;
+  if(deudaVista==='cartera'){if(ds.length)h+=`<div class="sec-t">Cartera por cliente</div>`+cartera(ds.slice().sort((a,b)=>b.saldo-a.saldo));return h}
   ds.forEach(d=>{
     h+=`<div class="card"><div class="ph"><div><div class="t" style="font-size:16px">${esc(d.c.nombre)}</div><div class="s">${esc(d.c.tel||'Sin teléfono')}</div></div>
       <div class="right"><b style="font-size:18px">${money(d.saldo)}</b><br>${d.venc>0?`<span class="pill p-bad">Atrasado ${money(d.venc)}</span>`:'<span class="pill p-good">Al día</span>'}</div></div>`;
@@ -413,7 +431,7 @@ function vMetricas(){
   if(top.length){h+=`<div class="card"><h2>Clientes más rentables <span class="s">${txt}</span></h2>`;
     top.forEach(([k,t])=>h+=`<div style="padding:8px 0"><div class="ph"><div><div class="t">${esc(k)}</div><div class="s">${t.n} compra(s) · ${pc(t.c?t.g/t.c:0)}</div></div><b>${money(t.g)}</b></div><div class="hbar"><i style="width:${Math.max(0,t.g)/mt*100}%"></i></div></div>`);
     h+=`</div>`}
-  return h+`<button class="full sec" onclick="exportarSheets()">📊 Exportar todo a Google Sheets</button>`;
+  return h+`<button class="full sec" onclick="exportarSheets()">Exportar todo a Google Sheets</button>`;
 }
 function vVentas(){
   const tabs=[['cobrando','Cobrando'],['pedido','Pedidos'],['pagado','Pagadas'],['todas','Todas']];
@@ -479,8 +497,8 @@ function quitarComision(id){const v=S.ventas.find(x=>x.id===id);v.revendedor='';
 function vClientes(){
   const list=S.clientes.filter(c=>c.nombre.toLowerCase().includes(busq.toLowerCase())).sort((a,b)=>a.nombre.localeCompare(b.nombre));
   let h=`<input class="search" placeholder="Buscar cliente…" value="${esc(busq)}" oninput="busq=this.value;render();const i=document.querySelector('.search');i.focus();i.setSelectionRange(i.value.length,i.value.length)">
-  <div class="two" style="margin-bottom:12px"><button onclick="formCliente()">＋ Nuevo cliente</button><button class="sec" onclick="exportarSheets()">📊 Google Sheets</button></div>
-  <div class="two" style="margin-bottom:12px"><button class="sec" onclick="pdfDeudas()">📄 PDF deudas</button><button class="sec" onclick="pdfAbonos()">📄 PDF abonos</button></div><div class="card">`;
+  <div class="two" style="margin-bottom:12px"><button onclick="formCliente()">＋ Nuevo cliente</button><button class="sec" onclick="exportarSheets()">Google Sheets</button></div>
+  <div class="two" style="margin-bottom:12px"><button class="sec" onclick="pdfDeudas()">PDF deudas</button><button class="sec" onclick="pdfAbonos()">PDF abonos</button></div><div class="card">`;
   if(!list.length)h+=`<div class="empty">Aún no hay clientes.</div>`;
   list.forEach(c=>{const vs=S.ventas.filter(v=>v.clienteId===c.id),deb=vs.reduce((a,v)=>a+(estado(v)==='cobrando'?saldo(v):0),0);
     h+=`<div class="row" onclick="fichaCliente('${c.id}')"><div><div class="t">${esc(c.nombre)}</div><div class="s">${esc(c.tel||'Sin teléfono')} · ${vs.length} compra(s)</div></div>
@@ -508,7 +526,7 @@ function guardarAjustes(){
   save();cerrar();render();toast('Guardado');
 }
 function bienvenida(){
-  abrir(`<h3>¡Bienvenido! 👋</h3><div class="s">Configura tu negocio. Puedes cambiarlo luego en Más → Ajustes.</div>
+  abrir(`<h3>Bienvenido</h3><div class="s">Configura tu negocio. Puedes cambiarlo luego en Más → Ajustes.</div>
   <label>Nombre de tu negocio</label><input id="aN" placeholder="Ej. Variedades María">
   <label>Tu teléfono (sale en los tickets)</label><input id="aT" inputmode="tel" placeholder="6000-0000">
   <div class="two"><div><label>¿Qué vendes? (singular)</label><input id="aP" placeholder="Ej. Zapato, Reloj, Cartera"></div>
@@ -522,7 +540,7 @@ function vAjustes(){
   <div><label>Plural</label><input id="aPs" value="${esc(P2())}" placeholder="Ej. Perfumes"></div></div>
   <button class="full" style="margin-top:12px" onclick="guardarAjustes()">Guardar</button></div>
   <div class="card"><h2>Respaldo</h2><div class="s" style="margin-bottom:10px">Descarga una copia de vez en cuando para no perder nada.</div>
-  <button class="full" style="margin-bottom:8px" onclick="exportarSheets()">📊 Reporte de rentabilidad (Google Sheets)</button>
+  <button class="full" style="margin-bottom:8px" onclick="exportarSheets()">Reporte de rentabilidad (Google Sheets)</button>
   <div class="two"><button class="sec" onclick="exportar()">Descargar copia</button><button class="sec" onclick="$('imp').click()">Restaurar copia</button></div>
   <input type="file" id="imp" accept=".json" style="display:none" onchange="importar(this)">
   ${(()=>{try{const r=JSON.parse(localStorage.getItem(KEY+'_respaldo_auto')||'null');return r?`<button class="full sec" style="margin-top:8px" onclick="restaurarAuto()">Recuperar datos de este dispositivo (${fmt(r.fecha.slice(0,10))})</button>`:''}catch(e){return ''}})()}</div>`;
@@ -633,7 +651,7 @@ function fichaVenta(id){
     if(v.pagos.length){h+=`<label>Pagos recibidos</label>`;v.pagos.forEach(p=>h+=`<div class="pago"><span>${fmt(p.fecha)} · ${money(p.monto)}</span><span><button class="sm sec" onclick="verTicket('${id}','${p.id}')">Ticket</button> <button class="sm sec" onclick="borrarPago('${id}','${p.id}')">✕</button></span></div>`)}
     if(e==='cobrando')h+=`<button class="full" style="margin-top:14px" onclick="formPago('${id}')">Registrar pago</button>`;
   }
-  h+=`<button class="full sec" style="margin-top:14px" onclick="formEditarVenta('${id}')">✏️ Editar venta</button>
+  h+=`<button class="full sec" style="margin-top:14px" onclick="formEditarVenta('${id}')">Editar venta</button>
   <div class="btns"><button class="sec" onclick="cerrar()">Cerrar</button><button class="sec" style="color:var(--bad)" onclick="borrarVenta('${id}')">Borrar venta</button></div>`;
   abrir(h);
 }
@@ -719,14 +737,14 @@ function ticketCanvas(v,p){
   const c=cli(v.clienteId),W=360,H=prox?560:530,s=3,cv=document.createElement('canvas');cv.width=W*s;cv.height=H*s;
   const x=cv.getContext('2d');x.scale(s,s);const F='Inter, system-ui, sans-serif';
   x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
-  const g=x.createLinearGradient(0,0,W,90);g.addColorStop(0,'#2a1d16');g.addColorStop(1,'#4a3226');x.fillStyle=g;x.fillRect(0,0,W,92);
-  x.fillStyle='#c99a5b';x.font=`800 20px ${F}`;x.textAlign='center';x.fillText(neg(),W/2,38);
+  const g=x.createLinearGradient(0,0,W,90);g.addColorStop(0,'#1e293b');g.addColorStop(1,'#334155');x.fillStyle=g;x.fillRect(0,0,W,92);
+  x.fillStyle='#60a5fa';x.font=`800 20px ${F}`;x.textAlign='center';x.fillText(neg(),W/2,38);
   x.fillStyle='#ffffff';x.font=`600 11px ${F}`;x.fillText('RECIBO DE PAGO',W/2,58);
   x.globalAlpha=.7;x.font=`500 10px ${F}`;x.fillText(`N° ${p.id.slice(-6).toUpperCase()}  ·  ${fmt(p.fecha)}`,W/2,76);x.globalAlpha=1;
   let y=120;const L=24,R=W-24;
-  const line=()=>{x.strokeStyle='#e2dad1';x.setLineDash([4,4]);x.beginPath();x.moveTo(L,y);x.lineTo(R,y);x.stroke();x.setLineDash([])};
-  const row=(a,b,bold,col)=>{x.textAlign='left';x.fillStyle='#7d746c';x.font=`500 12px ${F}`;x.fillText(a,L,y);
-    x.textAlign='right';x.fillStyle=col||'#1f1a17';x.font=`${bold?800:600} ${bold?15:12}px ${F}`;x.fillText(b,R,y);y+=bold?28:22};
+  const line=()=>{x.strokeStyle='#e2e8f0';x.setLineDash([4,4]);x.beginPath();x.moveTo(L,y);x.lineTo(R,y);x.stroke();x.setLineDash([])};
+  const row=(a,b,bold,col)=>{x.textAlign='left';x.fillStyle='#64748b';x.font=`500 12px ${F}`;x.fillText(a,L,y);
+    x.textAlign='right';x.fillStyle=col||'#0f172a';x.font=`${bold?800:600} ${bold?15:12}px ${F}`;x.fillText(b,R,y);y+=bold?28:22};
   row('Cliente',c.nombre);row(P1(),v.producto.length>28?v.producto.slice(0,27)+'…':v.producto);row('Fecha del pedido',fmt(v.fecha));
   y-=8;line();y+=24;
   row('Precio de venta',money(v.precio));row('Abono inicial',money(v.abono)+(v.abono>0?' ('+fmtC(v.fechaAbono)+')':''));row('Pagos anteriores',money(antes));
@@ -738,8 +756,8 @@ function ticketCanvas(v,p){
   row('Cuotas restantes',sal>0?`${restan} de ${n}`:'Ninguna');
   if(prox)row('Próximo pago',`${fmt(prox)}`);
   y+=4;line();y+=26;
-  x.textAlign='center';x.fillStyle='#1f1a17';x.font=`700 13px ${F}`;x.fillText(sal>0?'¡Gracias por tu pago!':'¡Cuenta saldada! Gracias 🎉',W/2,y);
-  if(S.ajustes.tel){x.fillStyle='#7d746c';x.font=`500 11px ${F}`;x.fillText('WhatsApp: '+S.ajustes.tel,W/2,y+18)}
+  x.textAlign='center';x.fillStyle='#0f172a';x.font=`700 13px ${F}`;x.fillText(sal>0?'¡Gracias por tu pago!':'¡Cuenta saldada! Gracias 🎉',W/2,y);
+  if(S.ajustes.tel){x.fillStyle='#64748b';x.font=`500 11px ${F}`;x.fillText('WhatsApp: '+S.ajustes.tel,W/2,y+18)}
   return {cv,sal};
 }
 function verTicket(id,pid){
@@ -802,7 +820,7 @@ async function nuevoPDF(titulo,sub){
   if(typeof PDFLib==='undefined'){toast('No se pudo cargar el PDF. Revisa tu internet.');return null}
   const {PDFDocument,StandardFonts,rgb}=PDFLib,doc=await PDFDocument.create();
   const F=await doc.embedFont(StandardFonts.Helvetica),B=await doc.embedFont(StandardFonts.HelveticaBold);
-  const W=595,H=842,M=36,C={ink:rgb(.12,.1,.09),mut:rgb(.45,.42,.39),brand:rgb(.165,.114,.086),gold:rgb(.79,.6,.36),soft:rgb(.965,.925,.875),line:rgb(.88,.85,.82),bad:rgb(.72,.24,.17),good:rgb(.18,.49,.31),white:rgb(1,1,1)};
+  const W=595,H=842,M=36,C={ink:rgb(.12,.1,.09),mut:rgb(.45,.42,.39),brand:rgb(.118,.161,.231),gold:rgb(.376,.647,.98),soft:rgb(.945,.961,.976),line:rgb(.886,.91,.941),bad:rgb(.72,.24,.17),good:rgb(.18,.49,.31),white:rgb(1,1,1)};
   const clean=t=>String(t??'').replace(/[^\x20-\x7E -ÿ…—–‘’“”•€]/g,'');
   const P={doc,F,B,C,W,M,page:null,y:0,n:0,clean};
   P.fit=(t,f,sz,w)=>{t=clean(t);if(f.widthOfTextAtSize(t,sz)<=w)return t;while(t.length&&f.widthOfTextAtSize(t+'…',sz)>w)t=t.slice(0,-1);return t+'…'};
